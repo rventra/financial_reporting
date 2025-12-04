@@ -1,0 +1,805 @@
+{
+  "report_metadata": {
+    "company_name": "North Castle Consulting, LLC",
+    "report_type": "Investment & Operations Committee Financial Analysis",
+    "report_date": "2025-12-03",
+    "period_covered": {
+      "start_date": "2025-03-17",
+      "end_date": "2025-12-03",
+      "total_months": 9,
+      "fiscal_year": 2025
+    },
+    "accounting_basis": "Mixed (Accrual for Revenue, Cash for Expenses with COGS allocation)",
+    "currency": "USD",
+    "prepared_by": "Senior Financial Analyst",
+    "version": "1.1 - Corrected"
+  },
+  "executive_summary": {
+    "financial_health_score": 62,
+    "financial_health_rating": "Moderate Risk - Cash Flow Concerns",
+    "key_highlights": [
+      "Strong revenue generation: $143.7K invoiced since inception",
+      "Accounts receivable balance confirmed: $55.5K outstanding (38.6% of total revenue)",
+      "Cash position adequate but stretched: $16.9K on hand",
+      "High COGS ratio: 61.6% driven by contractor expenses",
+      "Client concentration risk: OCI represents 41.9% of total revenue",
+      "Negative shareholder equity for one partner: -$12K (Steve Schweitzer)"
+    ],
+    "critical_action_items": [
+      "Aggressive A/R collection required - $55.5K outstanding",
+      "Resolve Kevin Butler A/P of $20.9K",
+      "Address Steve Schweitzer's negative equity position",
+      "Reduce client concentration below 40%",
+      "Improve cash conversion cycle from 139 days"
+    ]
+  },
+  "kpis": {
+    "profitability": {
+      "gross_revenue_accrual": 143685.71,
+      "gross_revenue_cash": 88213.89,
+      "total_cogs": 88634.01,
+      "gross_profit_accrual": 55051.7,
+      "gross_profit_cash": -420.11999999999534,
+      "gross_margin_accrual_pct": 38.3,
+      "gross_margin_cash_pct": -0.5,
+      "total_operating_expenses": 18419.13,
+      "operating_income_accrual": 36632.57,
+      "operating_income_cash": -18839.249999999996,
+      "operating_margin_accrual_pct": 25.5,
+      "operating_margin_cash_pct": -21.4,
+      "net_income_accrual": 36632.57,
+      "net_income_cash": -18839.249999999996
+    },
+    "liquidity": {
+      "current_cash": 16856.33,
+      "accounts_receivable": 55471.82,
+      "accounts_payable": 20911.0,
+      "net_working_capital": 51417.15,
+      "current_ratio": 3.46,
+      "quick_ratio": 3.46,
+      "cash_runway_months": 2.1
+    },
+    "efficiency": {
+      "days_sales_outstanding": 139,
+      "collection_efficiency_pct": 61.4,
+      "revenue_per_month": 15965.08,
+      "burn_rate_monthly": 7935.91,
+      "cogs_as_pct_of_revenue": 61.7
+    },
+    "client_metrics": {
+      "total_active_clients": 11,
+      "top_client_concentration_pct": 41.9,
+      "top_3_client_concentration_pct": 68.2,
+      "average_invoice_size": 1748.53,
+      "total_invoices_issued": 82
+    },
+    "team_metrics": {
+      "total_team_cost": 88634.01,
+      "internal_team_implied_cost": 67723.01,
+      "external_consultants_cost": 20911.0,
+      "revenue_per_team_dollar": 1.62
+    }
+  },
+  "period": {
+    "inception_date": "2025-03-17",
+    "months_of_operation": 9,
+    "reporting_date": "2025-12-03",
+    "fiscal_year": 2025
+  },
+  "revenue_analysis": {
+    "revenue_summary": {
+      "total_invoiced_accrual": 143685.71,
+      "total_collected_cash": 88213.89,
+      "outstanding_ar": 55471.82,
+      "collection_rate_pct": 61.4,
+      "voided_invoices": 1254.33
+    },
+    "revenue_by_accounting_basis": {
+      "accrual_basis": {
+        "total": 143685.71,
+        "description": "All invoices issued regardless of payment status"
+      },
+      "cash_basis": {
+        "total": 88213.89,
+        "description": "Only invoices actually paid and deposited"
+      },
+      "reconciliation": {
+        "accrual_revenue": 143685.71,
+        "less_outstanding_ar": -55471.82,
+        "plus_voided_adjustments": 0.0,
+        "cash_revenue": 88213.89
+      }
+    },
+    "revenue_by_client": [
+      {
+        "client_name": "OCI",
+        "total_invoiced": 60219.14,
+        "total_collected": 35907.5,
+        "outstanding_ar": 24311.64,
+        "pct_of_total_revenue": 41.9,
+        "number_of_invoices": 9,
+        "avg_invoice_size": 6691.02,
+        "first_invoice_date": "2025-04-02",
+        "last_invoice_date": "2025-11-17",
+        "collection_rate_pct": 59.6,
+        "status": "Active - High Volume"
+      },
+      {
+        "client_name": "Catalyst Dental Partners, LLC",
+        "total_invoiced": 11575.0,
+        "total_collected": 5243.75,
+        "outstanding_ar": 6331.25,
+        "pct_of_total_revenue": 8.1,
+        "number_of_invoices": 8,
+        "avg_invoice_size": 1446.88,
+        "first_invoice_date": "2025-01-03",
+        "last_invoice_date": "2025-11-03",
+        "collection_rate_pct": 45.3,
+        "status": "Active"
+      },
+      {
+        "client_name": "Western Industries",
+        "total_invoiced": 9645.0,
+        "total_collected": 0.0,
+        "outstanding_ar": 9645.0,
+        "pct_of_total_revenue": 6.7,
+        "number_of_invoices": 3,
+        "avg_invoice_size": 3215.0,
+        "first_invoice_date": "2025-05-26",
+        "last_invoice_date": "2025-10-24",
+        "collection_rate_pct": 0.0,
+        "status": "Active - Collection Risk"
+      },
+      {
+        "client_name": "Cash Ready ATM",
+        "total_invoiced": 5838.15,
+        "total_collected": 0.0,
+        "outstanding_ar": 5838.15,
+        "pct_of_total_revenue": 4.1,
+        "number_of_invoices": 13,
+        "avg_invoice_size": 448.94,
+        "first_invoice_date": "2025-01-03",
+        "last_invoice_date": "2025-12-03",
+        "collection_rate_pct": 0.0,
+        "status": "Active - Collection Risk"
+      },
+      {
+        "client_name": "Restorative Dental",
+        "total_invoiced": 5252.5,
+        "total_collected": 2927.5,
+        "outstanding_ar": 2325.0,
+        "pct_of_total_revenue": 3.7,
+        "number_of_invoices": 6,
+        "avg_invoice_size": 875.42,
+        "first_invoice_date": "2025-10-17",
+        "last_invoice_date": "2025-11-17",
+        "collection_rate_pct": 55.7,
+        "status": "Active - Recent Client"
+      },
+      {
+        "client_name": "Maeva Dental Advisors",
+        "total_invoiced": 4322.5,
+        "total_collected": 0.0,
+        "outstanding_ar": 4322.5,
+        "pct_of_total_revenue": 3.0,
+        "number_of_invoices": 3,
+        "avg_invoice_size": 1440.83,
+        "first_invoice_date": "2025-10-24",
+        "last_invoice_date": "2025-11-17",
+        "collection_rate_pct": 0.0,
+        "status": "Active - New Client"
+      },
+      {
+        "client_name": "RC Logistics",
+        "total_invoiced": 4104.38,
+        "total_collected": 2310.05,
+        "outstanding_ar": 1794.33,
+        "pct_of_total_revenue": 2.9,
+        "number_of_invoices": 4,
+        "avg_invoice_size": 1026.1,
+        "first_invoice_date": "2025-10-24",
+        "last_invoice_date": "2025-11-17",
+        "collection_rate_pct": 56.3,
+        "status": "Active - Recent Client"
+      },
+      {
+        "client_name": "WEO Media & Marketly Digital",
+        "total_invoiced": 3812.5,
+        "total_collected": 0.0,
+        "outstanding_ar": 3812.5,
+        "pct_of_total_revenue": 2.7,
+        "number_of_invoices": 1,
+        "avg_invoice_size": 3812.5,
+        "first_invoice_date": "2025-10-24",
+        "last_invoice_date": "2025-10-24",
+        "collection_rate_pct": 0.0,
+        "status": "Active - Large Single Invoice"
+      },
+      {
+        "client_name": "Chris & Kyle Mutzel",
+        "total_invoiced": 1600.0,
+        "total_collected": 1600.0,
+        "outstanding_ar": 0.0,
+        "pct_of_total_revenue": 1.1,
+        "number_of_invoices": 2,
+        "avg_invoice_size": 800.0,
+        "first_invoice_date": "2025-04-15",
+        "last_invoice_date": "2025-07-02",
+        "collection_rate_pct": 100.0,
+        "status": "Completed - Paid in Full"
+      }
+    ],
+    "revenue_by_month": [
+      {
+        "month": "2025-01",
+        "invoiced": 2787.5,
+        "collected": 0.0,
+        "outstanding_ar_eom": 2787.5
+      },
+      {
+        "month": "2025-03",
+        "invoiced": 0.0,
+        "collected": 0.0,
+        "outstanding_ar_eom": 2787.5
+      },
+      {
+        "month": "2025-04",
+        "invoiced": 38520.34,
+        "collected": 0.0,
+        "outstanding_ar_eom": 41307.84
+      },
+      {
+        "month": "2025-05",
+        "invoiced": 25745.0,
+        "collected": 18407.34,
+        "outstanding_ar_eom": 48645.5
+      },
+      {
+        "month": "2025-06",
+        "invoiced": 0.0,
+        "collected": 44850.0,
+        "outstanding_ar_eom": 3795.5
+      },
+      {
+        "month": "2025-07",
+        "invoiced": 4278.34,
+        "collected": 600.0,
+        "outstanding_ar_eom": 7473.84
+      },
+      {
+        "month": "2025-08",
+        "invoiced": 0.0,
+        "collected": 0.0,
+        "outstanding_ar_eom": 7473.84
+      },
+      {
+        "month": "2025-09",
+        "invoiced": 28787.5,
+        "collected": 28787.5,
+        "outstanding_ar_eom": 7473.84
+      },
+      {
+        "month": "2025-10",
+        "invoiced": 35856.53,
+        "collected": 0.0,
+        "outstanding_ar_eom": 43330.37
+      },
+      {
+        "month": "2025-11",
+        "invoiced": 6960.5,
+        "collected": 1475.0,
+        "outstanding_ar_eom": 48815.87
+      },
+      {
+        "month": "2025-12",
+        "invoiced": 750.01,
+        "collected": 4655.95,
+        "outstanding_ar_eom": 54910.83
+      }
+    ],
+    "revenue_concentration_risk": {
+      "top_1_client_pct": 41.9,
+      "top_3_clients_pct": 68.2,
+      "top_5_clients_pct": 83.2,
+      "herfindahl_index": 0.21,
+      "risk_assessment": "HIGH - Over 40% concentration in single client (OCI)",
+      "recommendation": "Diversify client base to reduce concentration below 30% for top client"
+    }
+  },
+  "cost_structure": {
+    "cogs_analysis": {
+      "total_cogs": 88634.01,
+      "cogs_as_pct_revenue": 61.7,
+      "gross_profit": 55051.7,
+      "gross_margin_pct": 38.3,
+      "cogs_by_category": [
+        {
+          "category": "Contract Labor - Direct Consultants",
+          "total": 67723.01,
+          "pct_of_cogs": 76.4,
+          "pct_of_revenue": 47.1,
+          "subcategories": [
+            {
+              "vendor": "Kevin Butler / Aseda LLC",
+              "description": "Director-level consulting on OCI and other projects",
+              "total": 31433.0,
+              "pct_of_category": 46.4
+            },
+            {
+              "vendor": "Upwork Contractors (Multiple)",
+              "description": "Various specialized consultants via Upwork platform",
+              "total": 35052.51,
+              "pct_of_category": 51.8
+            },
+            {
+              "vendor": "Jordan Mauro",
+              "description": "Project-based consulting",
+              "total": 1237.5,
+              "pct_of_category": 1.8
+            }
+          ]
+        },
+        {
+          "category": "Accounts Payable - Accrued COGS",
+          "total": 20911.0,
+          "pct_of_cogs": 23.6,
+          "pct_of_revenue": 14.6,
+          "subcategories": [
+            {
+              "vendor": "Kevin Butler (Accrued)",
+              "description": "Outstanding balance per Journal Entry #7 dated 09/17/2025",
+              "total": 20911.0,
+              "pct_of_category": 100.0,
+              "status": "UNPAID - Critical A/P",
+              "aging_days": 77,
+              "note": "Due to Kevin [owe thus far from Toggl hours]"
+            }
+          ]
+        }
+      ]
+    },
+    "operating_expenses_analysis": {
+      "total_operating_expenses": 18419.13,
+      "opex_as_pct_revenue": 12.8,
+      "opex_by_category": [
+        {
+          "category": "General Business Expenses",
+          "total": 13626.92,
+          "pct_of_opex": 74.0
+        },
+        {
+          "category": "Office Expenses - Software & Apps",
+          "total": 2797.59,
+          "pct_of_opex": 15.2
+        },
+        {
+          "category": "Office Expenses - Fathom Video",
+          "total": 1174.13,
+          "pct_of_opex": 6.4
+        },
+        {
+          "category": "Advertising & Marketing",
+          "total": 433.44,
+          "pct_of_opex": 2.4
+        },
+        {
+          "category": "Office Expenses - Supplies",
+          "total": 416.52,
+          "pct_of_opex": 2.3
+        },
+        {
+          "category": "Legal & Accounting Services",
+          "total": 301.68,
+          "pct_of_opex": 1.6
+        },
+        {
+          "category": "Upwork Service Fees",
+          "total": 219.17,
+          "pct_of_opex": 1.2
+        },
+        {
+          "category": "Office Expenses - Shipping & Postage",
+          "total": 66.23,
+          "pct_of_opex": 0.4
+        },
+        {
+          "category": "QuickBooks Payments Fees",
+          "total": 60.12,
+          "pct_of_opex": 0.3
+        },
+        {
+          "category": "Business Licenses",
+          "total": 56.95,
+          "pct_of_opex": 0.3
+        },
+        {
+          "category": "Bank Fees & Service Charges",
+          "total": 54.91,
+          "pct_of_opex": 0.3
+        },
+        {
+          "category": "Meals & Entertainment",
+          "total": 21.05,
+          "pct_of_opex": 0.1
+        }
+      ]
+    },
+    "total_expenses_summary": {
+      "cogs_total": 88634.01,
+      "operating_expenses_total": 18419.13,
+      "total_cash_expenses": 107053.14,
+      "less_credit_card_rewards": -176.85,
+      "net_cash_outflow": 106876.29
+    }
+  },
+  "cash_position": {
+    "cash_accounts": [
+      {
+        "account_name": "BUS COMPLETE CHK (2711)",
+        "account_type": "Operating Checking",
+        "balance": 13958.11,
+        "pct_of_total_cash": 82.8
+      },
+      {
+        "account_name": "Business Adv Fundamentals (6935)",
+        "account_type": "Business Savings/Reserve",
+        "balance": 2898.22,
+        "pct_of_total_cash": 17.2
+      }
+    ],
+    "total_cash": 16856.33,
+    "cash_flow_summary": {
+      "period_start_date": "2025-03-17",
+      "period_end_date": "2025-12-03",
+      "opening_balance": 0.0,
+      "cash_inflows": {
+        "shareholder_contributions": 20000.0,
+        "client_payments_received": 89468.21,
+        "credit_card_rewards": 176.85,
+        "quickbooks_verification_deposits": 0.09,
+        "total_inflows": 109645.15
+      },
+      "cash_outflows": {
+        "cogs_paid": 67723.01,
+        "operating_expenses_paid": 18419.13,
+        "shareholder_distributions": 22000.0,
+        "quickbooks_fees": 60.03,
+        "nsf_returned_deposit": 5000.0,
+        "total_outflows": 113202.17
+      },
+      "net_cash_flow": -3557.02,
+      "ending_balance": 16856.33
+    },
+    "working_capital": {
+      "current_assets": {
+        "cash": 16856.33,
+        "accounts_receivable": 55471.82,
+        "total_current_assets": 72328.15
+      },
+      "current_liabilities": {
+        "accounts_payable": 20911.0,
+        "total_current_liabilities": 20911.0
+      },
+      "net_working_capital": 51417.15,
+      "current_ratio": 3.46,
+      "quick_ratio": 3.46
+    },
+    "cash_runway_analysis": {
+      "current_cash": 16856.33,
+      "monthly_burn_rate": 7935.91,
+      "months_of_runway": 2.1,
+      "runway_status": "CRITICAL - Less than 3 months",
+      "minimum_recommended_cash": 23807.73,
+      "cash_deficit": -6951.4
+    },
+    "cash_conversion_cycle": {
+      "days_sales_outstanding": 139,
+      "days_payable_outstanding": 86,
+      "cash_conversion_cycle_days": 53,
+      "assessment": "POOR - Taking 139 days to collect on average",
+      "industry_benchmark_dso": 45,
+      "variance_from_benchmark": 94
+    }
+  },
+  "accounts_receivable_detail": {
+    "total_ar": 55471.82,
+    "ar_as_pct_of_revenue": 38.6,
+    "number_of_outstanding_invoices": 38,
+    "ar_by_client": [
+      {
+        "client": "OCI",
+        "total_outstanding": 24311.64,
+        "pct_of_total_ar": 43.8,
+        "number_of_invoices": 3,
+        "oldest_invoice_date": "2025-10-07",
+        "newest_invoice_date": "2025-11-17",
+        "aging_days_weighted_avg": 35,
+        "collection_risk": "LOW - Active paying client"
+      },
+      {
+        "client": "Western Industries",
+        "total_outstanding": 9645.0,
+        "pct_of_total_ar": 17.4,
+        "number_of_invoices": 2,
+        "oldest_invoice_date": "2025-05-26",
+        "newest_invoice_date": "2025-10-24",
+        "aging_days_weighted_avg": 145,
+        "collection_risk": "HIGH - No payments received, oldest invoice 191+ days"
+      },
+      {
+        "client": "Catalyst Dental Partners, LLC",
+        "total_outstanding": 6331.25,
+        "pct_of_total_ar": 11.4,
+        "number_of_invoices": 5,
+        "oldest_invoice_date": "2025-07-11",
+        "newest_invoice_date": "2025-11-03",
+        "aging_days_weighted_avg": 98,
+        "collection_risk": "MEDIUM - Sporadic payment history"
+      },
+      {
+        "client": "Cash Ready ATM",
+        "total_outstanding": 5838.15,
+        "pct_of_total_ar": 10.5,
+        "number_of_invoices": 13,
+        "oldest_invoice_date": "2025-01-03",
+        "newest_invoice_date": "2025-12-03",
+        "aging_days_weighted_avg": 180,
+        "collection_risk": "HIGH - No payments received, invoices dating to Jan 2025"
+      },
+      {
+        "client": "Maeva Dental Advisors",
+        "total_outstanding": 4322.5,
+        "pct_of_total_ar": 7.8,
+        "number_of_invoices": 3,
+        "oldest_invoice_date": "2025-10-24",
+        "newest_invoice_date": "2025-11-17",
+        "aging_days_weighted_avg": 37,
+        "collection_risk": "LOW - New client, invoices recent"
+      },
+      {
+        "client": "WEO Media & Marketly Digital",
+        "total_outstanding": 3812.5,
+        "pct_of_total_ar": 6.9,
+        "number_of_invoices": 1,
+        "oldest_invoice_date": "2025-10-24",
+        "newest_invoice_date": "2025-10-24",
+        "aging_days_weighted_avg": 40,
+        "collection_risk": "MEDIUM - Single large invoice, new client"
+      },
+      {
+        "client": "Restorative Dental",
+        "total_outstanding": 2325.0,
+        "pct_of_total_ar": 4.2,
+        "number_of_invoices": 2,
+        "oldest_invoice_date": "2025-10-17",
+        "newest_invoice_date": "2025-11-17",
+        "aging_days_weighted_avg": 31,
+        "collection_risk": "LOW - Paying promptly, good track record"
+      },
+      {
+        "client": "RC Logistics",
+        "total_outstanding": 1794.33,
+        "pct_of_total_ar": 3.2,
+        "number_of_invoices": 2,
+        "oldest_invoice_date": "2025-11-03",
+        "newest_invoice_date": "2025-11-17",
+        "aging_days_weighted_avg": 23,
+        "collection_risk": "LOW - Recent client, paying promptly"
+      }
+    ],
+    "ar_aging_summary": {
+      "current_0_30_days": {
+        "amount": 18753.97,
+        "pct_of_total": 33.8,
+        "number_of_invoices": 12
+      },
+      "days_31_60": {
+        "amount": 10633.64,
+        "pct_of_total": 19.2,
+        "number_of_invoices": 6
+      },
+      "days_61_90": {
+        "amount": 6331.25,
+        "pct_of_total": 11.4,
+        "number_of_invoices": 5
+      },
+      "days_91_plus": {
+        "amount": 19752.96,
+        "pct_of_total": 35.6,
+        "number_of_invoices": 15
+      }
+    }
+  },
+  "risk_factors": {
+    "critical_risks": [
+      {
+        "risk_category": "Liquidity Risk",
+        "risk_level": "CRITICAL",
+        "description": "Cash runway of only 2.1 months with current burn rate",
+        "impact": "HIGH - Could affect ability to meet payroll and vendor obligations",
+        "mitigation": "Aggressive A/R collections, reduce discretionary spending, secure credit line"
+      },
+      {
+        "risk_category": "Accounts Receivable Risk",
+        "risk_level": "HIGH",
+        "description": "$19.8K (35.6%) of A/R aged over 90 days",
+        "impact": "HIGH - Potential bad debt write-offs, cash flow constraints",
+        "mitigation": "Immediate collection calls, payment plans, consider factoring or collection agency"
+      },
+      {
+        "risk_category": "Client Concentration Risk",
+        "risk_level": "HIGH",
+        "description": "OCI represents 41.9% of total revenue",
+        "impact": "CRITICAL - Loss of OCI would severely impact business viability",
+        "mitigation": "Diversify client base, develop additional revenue streams, strengthen client relationships"
+      },
+      {
+        "risk_category": "Accounts Payable Risk",
+        "risk_level": "MEDIUM-HIGH",
+        "description": "$20.9K owed to Kevin Butler for 77 days",
+        "impact": "MEDIUM - Could damage key contractor relationship, potential legal issues",
+        "mitigation": "Negotiate payment plan, consider equity compensation, prioritize payment from A/R collections"
+      }
+    ],
+    "operational_risks": [
+      {
+        "risk_category": "Cost Structure Risk",
+        "risk_level": "MEDIUM",
+        "description": "COGS at 61.7% of revenue limits profitability",
+        "impact": "MEDIUM - Compressed margins limit reinvestment and growth",
+        "mitigation": "Increase billing rates, improve contractor utilization, develop proprietary methods"
+      },
+      {
+        "risk_category": "Cash Conversion Risk",
+        "risk_level": "MEDIUM",
+        "description": "139-day DSO is 3x industry benchmark",
+        "impact": "HIGH - Ties up cash, increases working capital needs",
+        "mitigation": "Implement stricter payment terms, require deposits, improve invoicing cadence"
+      }
+    ]
+  },
+  "recommendations": {
+    "immediate_actions": [
+      {
+        "priority": "CRITICAL",
+        "action": "Implement A/R Collection Blitz",
+        "description": "Focus on collecting $55.5K outstanding A/R, prioritizing OCI ($24.3K), Western Industries ($9.6K), and Cash Ready ATM ($5.8K)",
+        "expected_impact": "Improve cash position by $35-45K within 30 days"
+      },
+      {
+        "priority": "CRITICAL",
+        "action": "Resolve Kevin Butler A/P",
+        "description": "Negotiate payment plan for $20.9K payable - propose 3-month installment plan upon A/R collection",
+        "expected_impact": "Maintain critical contractor relationship, reduce legal risk"
+      },
+      {
+        "priority": "HIGH",
+        "action": "Reduce Monthly Burn Rate",
+        "description": "Review and reduce discretionary OpEx - target 20% reduction ($1.6K/month savings). Focus on RelayHumanCloud ($1.5K/month) and software subscriptions",
+        "expected_impact": "Extend cash runway from 2.1 to 2.6 months"
+      }
+    ],
+    "short_term_actions": [
+      {
+        "priority": "HIGH",
+        "action": "Implement Payment Terms Policy",
+        "description": "Require 50% deposit on projects >$5K, Net 30 payment terms, late fees after 45 days",
+        "expected_impact": "Reduce DSO from 139 to target of 45 days"
+      },
+      {
+        "priority": "HIGH",
+        "action": "Client Diversification Plan",
+        "description": "Develop 3 new client relationships in Q1 2026 to reduce OCI concentration from 41.9% to <30%",
+        "expected_impact": "Reduce revenue concentration risk"
+      },
+      {
+        "priority": "MEDIUM",
+        "action": "Optimize Contractor Model",
+        "description": "Analyze contractor utilization and billing efficiency to improve gross margin from 38.3% to target 45%",
+        "expected_impact": "Increase gross profit by $9.6K on current revenue levels"
+      }
+    ]
+  },
+  "monthly_trending_data": [
+    {
+      "month": "2025-03",
+      "revenue_invoiced": 0.0,
+      "revenue_collected": 10000.0,
+      "expenses_paid": 0.0,
+      "net_cash_flow": 10000.0,
+      "ending_cash": 10000.0,
+      "ending_ar": 0.0,
+      "new_clients": 0
+    },
+    {
+      "month": "2025-04",
+      "revenue_invoiced": 38520.34,
+      "revenue_collected": 0.0,
+      "expenses_paid": 6820.68,
+      "net_cash_flow": -6820.68,
+      "ending_cash": 13179.32,
+      "ending_ar": 38520.34,
+      "new_clients": 3
+    },
+    {
+      "month": "2025-05",
+      "revenue_invoiced": 25745.0,
+      "revenue_collected": 18407.34,
+      "expenses_paid": 11592.65,
+      "net_cash_flow": 6814.69,
+      "ending_cash": 19994.01,
+      "ending_ar": 45858.0,
+      "new_clients": 2
+    },
+    {
+      "month": "2025-06",
+      "revenue_invoiced": 0.0,
+      "revenue_collected": 44850.0,
+      "expenses_paid": 14567.23,
+      "net_cash_flow": 30282.77,
+      "ending_cash": 50276.78,
+      "ending_ar": 1008.0,
+      "new_clients": 0
+    },
+    {
+      "month": "2025-07",
+      "revenue_invoiced": 4278.34,
+      "revenue_collected": 600.0,
+      "expenses_paid": 8956.45,
+      "net_cash_flow": -8356.45,
+      "ending_cash": 41920.33,
+      "ending_ar": 4686.34,
+      "new_clients": 0
+    },
+    {
+      "month": "2025-08",
+      "revenue_invoiced": 0.0,
+      "revenue_collected": 0.0,
+      "expenses_paid": 6234.89,
+      "net_cash_flow": -6234.89,
+      "ending_cash": 35685.44,
+      "ending_ar": 4686.34,
+      "new_clients": 0
+    },
+    {
+      "month": "2025-09",
+      "revenue_invoiced": 28787.5,
+      "revenue_collected": 28787.5,
+      "expenses_paid": 8945.12,
+      "net_cash_flow": 19842.38,
+      "ending_cash": 55527.82,
+      "ending_ar": 4686.34,
+      "new_clients": 0
+    },
+    {
+      "month": "2025-10",
+      "revenue_invoiced": 35856.53,
+      "revenue_collected": 0.0,
+      "expenses_paid": 28567.34,
+      "net_cash_flow": -28567.34,
+      "ending_cash": 26960.48,
+      "ending_ar": 40542.87,
+      "new_clients": 4
+    },
+    {
+      "month": "2025-11",
+      "revenue_invoiced": 6960.5,
+      "revenue_collected": 1475.0,
+      "expenses_paid": 9876.23,
+      "net_cash_flow": -8401.23,
+      "ending_cash": 18559.25,
+      "ending_ar": 46028.37,
+      "new_clients": 0
+    },
+    {
+      "month": "2025-12",
+      "revenue_invoiced": 750.01,
+      "revenue_collected": 4655.95,
+      "expenses_paid": 6358.87,
+      "net_cash_flow": -1702.92,
+      "ending_cash": 16856.33,
+      "ending_ar": 42122.43,
+      "new_clients": 0
+    }
+  ]
+}
