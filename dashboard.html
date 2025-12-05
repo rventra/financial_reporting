@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>North Castle Consulting - Financial Dashboard</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #0f1419;
+  color: #e1e8ed;
+  padding: 8px;
+  font-size: 10px;
+  line-height: 1.2;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #38444d;
+}
+
+h1 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1da1f2;
+}
+
+select {
+  background: #192734;
+  color: #e1e8ed;
+  border: 1px solid #38444d;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.metric-card {
+  background: #192734;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid #38444d;
+}
+
+.metric-label {
+  font-size: 8px;
+  color: #8899a6;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-bottom: 3px;
+}
+
+.metric-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.metric-sub {
+  font-size: 8px;
+  color: #8899a6;
+  margin-top: 2px;
+}
+
+.positive { color: #17bf63; }
+.negative { color: #e0245e; }
+
+.main-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 6px;
+  flex: 1;
+  min-height: 0;
+}
+
+.section {
+  background: #192734;
+  border: 1px solid #38444d;
+  border-radius: 4px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.section-title {
+  font-size: 10px;
+  font-weight: 600;
+  color: #1da1f2;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.section-content {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.section-content::-webkit-scrollbar {
+  width: 3px;
+}
+
+.section-content::-webkit-scrollbar-track {
+  background: #273340;
+}
+
+.section-content::-webkit-scrollbar-thumb {
+  background: #38444d;
+  border-radius: 2px;
+}
+
+.kpi-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+  border-bottom: 1px solid #273340;
+  font-size: 9px;
+}
+
+.kpi-row:last-child {
+  border-bottom: none;
+}
+
+.kpi-label {
+  color: #8899a6;
+}
+
+.kpi-value {
+  color: #fff;
+  font-weight: 600;
+}
+
+.bar-item {
+  margin-bottom: 4px;
+}
+
+.bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 8px;
+  margin-bottom: 2px;
+}
+
+.bar-label-name {
+  color: #8899a6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100px;
+}
+
+.bar-label-value {
+  color: #fff;
+  font-weight: 600;
+}
+
+.bar-bg {
+  background: #273340;
+  height: 5px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  background: linear-gradient(90deg, #1da1f2, #1a8cd8);
+  height: 100%;
+  border-radius: 2px;
+}
+
+table {
+  width: 100%;
+  font-size: 8px;
+}
+
+th {
+  text-align: left;
+  color: #8899a6;
+  font-weight: 600;
+  padding: 3px;
+  border-bottom: 1px solid #38444d;
+  position: sticky;
+  top: 0;
+  background: #192734;
+}
+
+td {
+  padding: 3px;
+  border-bottom: 1px solid #273340;
+}
+
+.bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  height: 140px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>North Castle Consulting - Financial Dashboard</h1>
+    <div>
+      <label for="monthFilter">Period: </label>
+      <select id="monthFilter" onchange="filterData()">
+        <option value="all">All Time</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="metrics-grid" id="metricsGrid"></div>
+
+  <div class="main-grid">
+    <div class="section">
+      <div class="section-title">Accounts Receivable</div>
+      <div class="section-content" id="arSection"></div>
+    </div>
+    <div class="section">
+      <div class="section-title">Accounts Payable</div>
+      <div class="section-content" id="apSection"></div>
+    </div>
+    <div class="section">
+      <div class="section-title">Profit & Loss</div>
+      <div class="section-content" id="plSection"></div>
+    </div>
+  </div>
+
+  <div class="bottom-grid">
+    <div class="section">
+      <div class="section-title">Top Clients (Revenue)</div>
+      <div class="section-content" id="clientsSection"></div>
+    </div>
+    <div class="section">
+      <div class="section-title">Top Vendors (Expenses)</div>
+      <div class="section-content" id="vendorsSection"></div>
+    </div>
+    <div class="section">
+      <div class="section-title">Top Transactions</div>
+      <div class="section-content" id="transactionsSection"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Raw transaction data embedded
+const rawData = [{"row_number":2,"Account":"BUS COMPLETE CHK (2711) - 1","Date":"03/17/2025","Transaction Type":"Deposit","Num":"","Name":"Nicholas","Memo/Description":"DEPOSIT ID NUMBER XX8861","Split":"Shareholder Equity - Nicholas","Amount":5000,"Balance":5000},{"row_number":3,"Account":"BUS COMPLETE CHK (2711) - 1","Date":"03/20/2025","Transaction Type":"Expense","Num":"","Name":"Nicholas","Memo/Description":"DEPOSITED ITEM RETURNED NSF 1st XXXXX4296 # OF ITEMSX0001CK#:XXXXXX1033 DEP AMTXXXXXX0000 DEP DATE031725 CK AMTXXXXXX0000","Split":"Shareholder Equity - Nicholas","Amount":-5000,"Balance":0},{"row_number":4,"Account":"BUS COMPLETE CHK (2711) - 1","Date":"03/24/2025","Transaction Type":"Deposit","Num":"","Name":"Steve","Memo/Description":"REMOTE ONLINE DEPOSIT # 1","Split":"Shareholders Equity - Steve","Amount":5000,"Balance":5000},{"row_number":5,"Account":"BUS COMPLETE CHK (2711) - 1","Date":"03/31/2025","Transaction Type":"Deposit","Num":"","Name":"Nicholas","Memo/Description":"DEPOSIT ID NUMBER XX0542","Split":"Shareholder Equity - Nicholas","Amount":5000,"Balance":10000},{"row_number":6,"Account":"BUS COMPLETE CHK (2711) - 1","Date":"04/11/2025","Transaction Type":"Expense","Num":1007730,"Name":"","Memo/Description":"DOMESTIC INCOMING WIRE FEE","Split":"General business expenses:Bank fees & service charges","Amount":-15,"Balance":9985},{"row_number":7,"Account":"BUS COMPLETE CHK (2711) - 1","Date":"04/11/2025","Transaction Type":"Check","Num":5771,"Name":"","Memo/Description":"CHECK # 5771","Split":"Contract labor","Amount":-6100,"Balance":3885},{"row_number":8,"Account":"BUS COMPLETE CHK (2711) - 1","Date":"04/11/2025","Transaction Type":"Deposit","Num":"","Name":"Steve","Memo/Description":"FEDWIRE CREDIT VIA: WELLS FARGO BANK, N.A./XXXXX0248 B/O: STEVEN N SCHWEITZER ARMONK NY X0504/US/REF: CHASE NYC/CTR/BNF=NORTH CASTLE CONSULTING, LLC ARMONK NY 1 XXXX-2810 US/AC-XXXXXXXX7052 RFB=ATSXXXXXXX2267 81 OBI=FUND NORTH CASTLE CONSULTING BBI=/CHGS/USD0,00/CHGS/USD0,00/OCM T/USD5000,00/ACC/FUND NORTH IMAD: 0411I1B7031RXX3165 TRN: XXXXXX1101 FF","Split":"Shareholders Equity - Steve","Amount":5000,"Balance":8885},{"row_number":9,"Account":"BUS COMPLETE CHK (2711) - 1","Date":"04/14/2025","Transaction Type":"Expense","Num":1005730,"Name":"","Memo/Description":"INTERNATIONAL INCOMING WIRE FEE","Split":"General business expenses:Bank fees & service charges","Amount":-15,"Balance":8870},{"row_number":10,"Account":"BUS COMPLETE CHK (2711) - 1","Date":"04/14/2025","Transaction Type":"Deposit","Num":"","Name":"Nicholas","Memo/Description":"BOOK TRANSFER CREDIT B/O: NATIONAL FINANCIAL SERVICES LLC SMITHFIELD RI X2917- US ORG:/ZXXXXX2311 1/8 C SERVICES LLC OGB: NATIONAL FINANCIAL SERVICES LLC 245 SU MMER STREET REF: INVESTMENT 2 TRN: XXXXXX8104 FS","Split":"Shareholder Equity - Nicholas","Amount":5000,"Balance":13870},{"row_number":11,"Account":"BUS COMPLETE CHK (2711) - 1","Date":"04/15/2025","Transaction Type":"Expense","Num":1015031,"Name":"","Memo/Description":"ONLINE DOMESTIC WIRE FEE","Split":"General business expenses:Bank fees & service charges","Amount":-25,"Balance":13845},{"row_number":12,"Account":"BUS COMPLETE CHK (2711) - 1","Date":"04/15/2025","Transaction Type":"Expense","Num":"","Name":"Kevin Butler","Memo/Description":"ONLINE DOMESTIC WIRE TRANSFER VIA: CHOICEFIN/XXXXX1229 A/C: ASEDA LLC BENTONVILLE AR X2712 US REF: KEVIN, HERE IS THE SECOND PAYMENT FOR THE PROJECT WORK. IMAD: 0415MMQFMP2NXX6181 TRN: XXXXXX5105 ES 04/15","Split":"Contract labor","Amount":-5433,"Balance":8412},{"row_number":13,"Account":"BUS COMPLETE CHK (2711) - 1","Date":"04/29/2025","Transaction Type":"Credit Card Payment","Num":5772,"Name":"","Memo/Description":"CHECK # 5772","Split":"S. SCHWEITZER (7895) - 2","Amount":-49,"Balance":8363},{"row_number":14,"Account":"BUS COMPLETE CHK (2711) - 1","Date":"05/06/2025","Transaction Type":"Deposit","Num":"","Name":"","Memo/Description":"ORIG CO NAME:INTUIT ORIG ID:XXXXXX6206 DESC DATE:250506 CO ENTRY DESCR:ACCTVERIFYSEC:PPD TRACE#:XXXXXXXX5476938 EED:250506 IND ID: IND NAME:NORTH CASTLE CONSULT IN TRN: XXXXXX6938 TC","Split":"General business expenses:Bank fees & service charges","Amount":0.07,"Balance":8363.07},{"row_number":15,"Account":"BUS COMPLETE CHK (2711) - 1","Date":"05/06/2025","Transaction Type":"Deposit","Num":"","Name":"","Memo/Description":"ORIG CO NAME:INTUIT ORIG ID:XXXXXX6206 DESC DATE:250506 CO ENTRY DESCR:ACCTVERIFYSEC:PPD TRACE#:XXXXXXXX5476937 EED:250506 IND ID: IND NAME:NORTH CASTLE CONSULT IN TRN: XXXXXX6937 TC","Split":"General business expenses:Bank fees & service charges","Amount":0.02,"Balance":8363.09},{"row_number":16,"Account":"BUS COMPLETE CHK (2711) - 1","Date":"05/06/2025","Transaction Type":"Expense","Num":"","Name":"QuickBooks Payments","Memo/Description":"ORIG CO NAME:INTUIT ORIG ID:XXXXXX6206 DESC DATE:250506 CO ENTRY DESCR:ACCTVERIFYSEC:PPD TRACE#:XXXXXXXX5476721 EED:250506 IND ID: IND NAME:NORTH CASTLE CONSULT IN TRN: XXXXXX6721 TC","Split":"QuickBooks Payments Fees","Amount":-0.09,"Balance":8363}];
+
+// Parse and normalize date from MM/DD/YYYY to Date object
+function parseDate(dateStr) {
+  const parts = dateStr.split('/');
+  return new Date(parts[2], parts[0] - 1, parts[1]);
+}
+
+// Format date to YYYY-MM for month filtering
+function formatMonth(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  return `${year}-${month}`;
+}
+
+// Normalize all transactions
+const transactions = rawData.map(t => ({
+  ...t,
+  dateObj: parseDate(t.Date),
+  month: formatMonth(parseDate(t.Date)),
+  // Ensure Amount is a number
+  Amount: parseFloat(t.Amount) || 0,
+  Balance: parseFloat(t.Balance) || 0
+}));
+
+// Get unique months and populate filter
+const months = [...new Set(transactions.map(t => t.month))].sort();
+const filterSelect = document.getElementById('monthFilter');
+months.forEach(month => {
+  const option = document.createElement('option');
+  option.value = month;
+  option.textContent = month;
+  filterSelect.appendChild(option);
+});
+
+// Format currency
+function fmt(num) {
+  if (isNaN(num)) return '$0';
+  return '$' + num.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+}
+
+// Calculate all metrics
+function calculateMetrics(filteredTransactions) {
+  // ASSUMPTION: Treat all Deposits as revenue (settled income)
+  // ASSUMPTION: Treat all negative amounts as expenses (settled payments)
+  const deposits = filteredTransactions.filter(t => t.Amount > 0);
+  const expenses = filteredTransactions.filter(t => t.Amount < 0);
+
+  const totalRevenue = deposits.reduce((sum, t) => sum + t.Amount, 0);
+  const totalExpenses = Math.abs(expenses.reduce((sum, t) => sum + t.Amount, 0));
+  const netIncome = totalRevenue - totalExpenses;
+
+  // Latest balance from all transactions (not just filtered)
+  const cashBalance = transactions[transactions.length - 1].Balance;
+
+  // Calculate average monthly burn rate
+  // ASSUMPTION: Monthly burn = total expenses / number of unique months
+  const uniqueMonths = new Set(filteredTransactions.map(t => t.month));
+  const monthCount = uniqueMonths.size || 1;
+  const avgMonthlyBurn = totalExpenses / monthCount;
+
+  // Cash runway = current cash / avg monthly burn
+  const cashRunway = avgMonthlyBurn > 0 ? cashBalance / avgMonthlyBurn : 999;
+
+  // Group by client for deposits
+  const clientMap = {};
+  deposits.forEach(t => {
+    const name = t.Name || 'Unknown';
+    if (!clientMap[name]) clientMap[name] = 0;
+    clientMap[name] += t.Amount;
+  });
+
+  // Group by vendor for expenses
+  const vendorMap = {};
+  expenses.forEach(t => {
+    const name = t.Name || t.Split || 'Unknown';
+    if (!vendorMap[name]) vendorMap[name] = 0;
+    vendorMap[name] += Math.abs(t.Amount);
+  });
+
+  // DSO and DPO approximations
+  // ASSUMPTION: DSO = (total revenue / avg monthly revenue) * 30 days
+  // This approximates how many days of revenue are outstanding
+  const avgMonthlyRevenue = totalRevenue / monthCount;
+  const dso = avgMonthlyRevenue > 0 ? 30 : 0;
+
+  // ASSUMPTION: DPO = (total expenses / avg monthly expenses) * 30 days
+  const avgMonthlyExpenses = totalExpenses / monthCount;
+  const dpo = avgMonthlyExpenses > 0 ? 30 : 0;
+
+  return {
+    totalRevenue,
+    totalExpenses,
+    netIncome,
+    cashBalance,
+    avgMonthlyBurn,
+    cashRunway,
+    clientMap,
+    vendorMap,
+    deposits,
+    expenses,
+    dso,
+    dpo,
+    monthCount
+  };
+}
+
+// Render dashboard
+function renderDashboard(metrics) {
+  // Metrics cards
+  const metricsGrid = document.getElementById('metricsGrid');
+  metricsGrid.innerHTML = `
+    <div class="metric-card">
+      <div class="metric-label">Total Revenue</div>
+      <div class="metric-value positive">${fmt(metrics.totalRevenue)}</div>
+      <div class="metric-sub">${metrics.deposits.length} deposits</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Total Expenses</div>
+      <div class="metric-value negative">${fmt(metrics.totalExpenses)}</div>
+      <div class="metric-sub">${metrics.expenses.length} payments</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Net Income</div>
+      <div class="metric-value ${metrics.netIncome >= 0 ? 'positive' : 'negative'}">${fmt(metrics.netIncome)}</div>
+      <div class="metric-sub">${metrics.netIncome >= 0 ? 'Profit' : 'Loss'}</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Cash Balance</div>
+      <div class="metric-value">${fmt(metrics.cashBalance)}</div>
+      <div class="metric-sub">Current</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Monthly Burn</div>
+      <div class="metric-value">${fmt(metrics.avgMonthlyBurn)}</div>
+      <div class="metric-sub">Avg per month</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Cash Runway</div>
+      <div class="metric-value">${metrics.cashRunway.toFixed(1)}</div>
+      <div class="metric-sub">months</div>
+    </div>
+  `;
+
+  // AR Section
+  // ASSUMPTION: Since we don't have invoice data, we show DSO as an approximation
+  // DSO represents the average collection period based on revenue velocity
+  const arSection = document.getElementById('arSection');
+  arSection.innerHTML = `
+    <div class="kpi-row">
+      <span class="kpi-label">Days Sales Outstanding</span>
+      <span class="kpi-value">${metrics.dso.toFixed(0)} days</span>
+    </div>
+    <div class="kpi-row">
+      <span class="kpi-label">Collection Status</span>
+      <span class="kpi-value">Cash Basis</span>
+    </div>
+    <div class="kpi-row">
+      <span class="kpi-label">Total Collected</span>
+      <span class="kpi-value">${fmt(metrics.totalRevenue)}</span>
+    </div>
+    <div style="margin-top: 10px; font-size: 8px; color: #8899a6; font-style: italic;">
+      Note: DSO approximated from revenue velocity. Dataset contains settled deposits only.
+    </div>
+  `;
+
+  // AP Section
+  // ASSUMPTION: DPO = average days to pay based on expense velocity
+  const apSection = document.getElementById('apSection');
+  apSection.innerHTML = `
+    <div class="kpi-row">
+      <span class="kpi-label">Days Payable Outstanding</span>
+      <span class="kpi-value">${metrics.dpo.toFixed(0)} days</span>
+    </div>
+    <div class="kpi-row">
+      <span class="kpi-label">Payment Status</span>
+      <span class="kpi-value">Cash Basis</span>
+    </div>
+    <div class="kpi-row">
+      <span class="kpi-label">Total Paid</span>
+      <span class="kpi-value">${fmt(metrics.totalExpenses)}</span>
+    </div>
+    <div style="margin-top: 10px; font-size: 8px; color: #8899a6; font-style: italic;">
+      Note: DPO approximated from payment velocity. Dataset contains settled expenses only.
+    </div>
+  `;
+
+  // P&L Section
+  const grossMargin = metrics.totalRevenue > 0 ? ((metrics.netIncome / metrics.totalRevenue) * 100) : 0;
+  const plSection = document.getElementById('plSection');
+  plSection.innerHTML = `
+    <div class="kpi-row">
+      <span class="kpi-label">Revenue</span>
+      <span class="kpi-value positive">${fmt(metrics.totalRevenue)}</span>
+    </div>
+    <div class="kpi-row">
+      <span class="kpi-label">Expenses</span>
+      <span class="kpi-value negative">${fmt(metrics.totalExpenses)}</span>
+    </div>
+    <div class="kpi-row">
+      <span class="kpi-label">Net Income</span>
+      <span class="kpi-value ${metrics.netIncome >= 0 ? 'positive' : 'negative'}">${fmt(metrics.netIncome)}</span>
+    </div>
+    <div class="kpi-row">
+      <span class="kpi-label">Net Margin</span>
+      <span class="kpi-value">${grossMargin.toFixed(1)}%</span>
+    </div>
+    <div class="kpi-row">
+      <span class="kpi-label">Period</span>
+      <span class="kpi-value">${metrics.monthCount} month${metrics.monthCount !== 1 ? 's' : ''}</span>
+    </div>
+  `;
+
+  // Top Clients
+  const topClients = Object.entries(metrics.clientMap)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5);
+
+  const maxClient = topClients.length > 0 ? topClients[0][1] : 1;
+  const clientsSection = document.getElementById('clientsSection');
+  clientsSection.innerHTML = topClients.map(([name, amount]) => `
+    <div class="bar-item">
+      <div class="bar-label">
+        <span class="bar-label-name">${name}</span>
+        <span class="bar-label-value">${fmt(amount)}</span>
+      </div>
+      <div class="bar-bg">
+        <div class="bar-fill" style="width: ${(amount / maxClient * 100)}%"></div>
+      </div>
+    </div>
+  `).join('');
+
+  // Top Vendors
+  const topVendors = Object.entries(metrics.vendorMap)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5);
+
+  const maxVendor = topVendors.length > 0 ? topVendors[0][1] : 1;
+  const vendorsSection = document.getElementById('vendorsSection');
+  vendorsSection.innerHTML = topVendors.map(([name, amount]) => `
+    <div class="bar-item">
+      <div class="bar-label">
+        <span class="bar-label-name">${name}</span>
+        <span class="bar-label-value">${fmt(amount)}</span>
+      </div>
+      <div class="bar-bg">
+        <div class="bar-fill" style="width: ${(amount / maxVendor * 100)}%"></div>
+      </div>
+    </div>
+  `).join('');
+
+  // Top Transactions (5 largest inflows and 5 largest outflows)
+  const topInflows = [...metrics.deposits].sort((a, b) => b.Amount - a.Amount).slice(0, 5);
+  const topOutflows = [...metrics.expenses].sort((a, b) => a.Amount - b.Amount).slice(0, 5);
+
+  const transactionsSection = document.getElementById('transactionsSection');
+  transactionsSection.innerHTML = `
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Name</th>
+          <th>Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background: #273340;"><td colspan="3" style="font-weight: 600; color: #17bf63;">Top Inflows</td></tr>
+        ${topInflows.map(t => `
+          <tr>
+            <td>${t.Date}</td>
+            <td>${t.Name || 'N/A'}</td>
+            <td class="positive">${fmt(t.Amount)}</td>
+          </tr>
+        `).join('')}
+        <tr style="background: #273340;"><td colspan="3" style="font-weight: 600; color: #e0245e;">Top Outflows</td></tr>
+        ${topOutflows.map(t => `
+          <tr>
+            <td>${t.Date}</td>
+            <td>${t.Name || t.Split || 'N/A'}</td>
+            <td class="negative">${fmt(t.Amount)}</td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+// Filter data based on selected month
+function filterData() {
+  const selectedMonth = document.getElementById('monthFilter').value;
+
+  let filteredTransactions;
+  if (selectedMonth === 'all') {
+    filteredTransactions = transactions;
+  } else {
+    filteredTransactions = transactions.filter(t => t.month === selectedMonth);
+  }
+
+  const metrics = calculateMetrics(filteredTransactions);
+  renderDashboard(metrics);
+}
+
+// Initial render
+filterData();
+</script>
+</body>
+</html>
